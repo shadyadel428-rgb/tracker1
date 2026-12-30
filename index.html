@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff6fa">
+<title>Nancy's Study Space</title>
+<style>
+:root{--ink:#403545;--muted:#8c7d8d;--pink:#e98eb6;--pink2:#f8d9e7;--lav:#e9e3fb;--mint:#dff2eb;--peach:#ffeadf;--bg:#fff8fb;--white:#fff;--line:#f1e6ed;--shadow:0 12px 34px rgba(111,70,96,.08)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff7fb,#f8f5ff 55%,#f4fbf8);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-height:100vh}
+.wrap{width:min(920px,92%);margin:0 auto;padding:34px 0 50px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:17px;background:linear-gradient(135deg,#f4b7d1,#d9cafa);display:grid;place-items:center;font-size:24px;box-shadow:var(--shadow)}
+.brand h1{font-size:19px;margin:0 0 3px}.brand p{font-size:12px;color:var(--muted);margin:0}
+.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:#9b6c87;font-size:12px;white-space:nowrap}
+.hero{background:linear-gradient(115deg,#f9dce9,#eee8ff 65%,#e6f5ef);border-radius:27px;padding:25px 26px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero:after{content:"✿";position:absolute;left:24px;top:4px;font-size:90px;color:#fff8;transform:rotate(-14deg)}
+.eyebrow{font-size:12px;color:#926c85;margin-bottom:8px}.hero h2{font-size:clamp(22px,4vw,30px);margin:0 0 7px}.hero p{margin:0;color:#806e80;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 22px}
+.stat,.subject{background:#fff;border:1px solid #f3e9ef;border-radius:19px;box-shadow:var(--shadow)}
+.stat{padding:15px 17px}.stat span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.stat strong{font-size:22px}
+.progress-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:23px;box-shadow:var(--shadow)}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.progress-top b{font-size:14px}.percent{font-size:20px;color:#c66e9a;font-weight:750}
+.track{height:11px;background:#f5edf2;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#e99abd,#bba8ed);border-radius:20px;transition:width .25s}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:0 2px 13px}.section-head h3{margin:0;font-size:17px}.section-head span{font-size:11px;color:var(--muted)}
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.subject{padding:17px 17px 14px}.subtop{display:flex;align-items:center;gap:11px;margin-bottom:13px}.subicon{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;font-size:19px;flex:none}
+.subject h4{margin:0;font-size:14px;line-height:1.35}.subcount{font-size:11px;color:var(--muted);margin-top:3px}
+.mini{height:6px;background:#f4edf2;border-radius:10px;overflow:hidden;margin:0 0 12px}.mini i{display:block;height:100%;width:0;border-radius:10px;background:var(--accent);transition:width .2s}
+.lectures{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.lecture{border:1px solid #f0e6ed;background:#fffafd;border-radius:10px;min-height:34px;color:#7d6b7b;font-size:12px;cursor:pointer;transition:.15s}
+.lecture.done{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.lecture:focus-visible{outline:3px solid #d6b9ec;outline-offset:2px}
+.footer{text-align:center;color:#a18e9c;font-size:11px;margin-top:25px}
+@media(max-width:620px){.wrap{padding-top:22px}.pill{font-size:10px;padding:8px 10px}.hero{padding:21px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:19px}.subjects{grid-template-columns:1fr}.subject{padding:16px}.lectures{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+ <div class="brand"><div class="logo">🌷</div><div><h1>Nancy's Study Space</h1><p>A little progress every day</p></div></div>
+ <div class="pill">مساحة مذاكرتك الخاصة 💗</div>
+</header>
+<section class="hero">
+ <div class="eyebrow">YOUR STUDY JOURNEY</div>
+ <h2>كل خطوة بتقرّبك من هدفك ✨</h2>
+ <p>علّمي على المحاضرة لما تخلصيها، وتابعي تقدمك يوم بيوم.</p>
+</section>
+<section class="stats">
+ <div class="stat"><span>محاضرات خلصتيها</span><strong id="doneCount">0</strong></div>
+ <div class="stat"><span>لسه متبقي</span><strong id="leftCount">72</strong></div>
+ <div class="stat"><span>مواد مكتملة</span><strong id="subjectCount">0 / 6</strong></div>
+</section>
+<section class="progress-card">
+ <div class="progress-top"><b>إنجازك الكلي</b><div class="percent" id="percent">0%</div></div>
+ <div class="track"><div class="fill" id="overallFill"></div></div>
+</section>
+<div class="section-head"><h3>موادك الدراسية 📚</h3><span>اضغطي على رقم المحاضرة لتحديدها</span></div>
+<section class="subjects" id="subjects"></section>
+<div class="footer">تقدّمك بيتحفظ تلقائيًا على نفس الجهاز والمتصفح · You’ve got this 💗</div>
+</main>
+<script>
+const subjects=[
+ {name:"Biochemistry",n:12,icon:"🧬",bg:"#fbe5ee",color:"#df8eb1"},
+ {name:"Medical",n:12,icon:"🩺",bg:"#e8e4fb",color:"#a99bdf"},
+ {name:"Pharmaceutical Microbiology",n:12,icon:"🧫",bg:"#e1f2eb",color:"#83bea5"},
+ {name:"Pharmaceutics III",n:11,icon:"🧪",bg:"#ffede2",color:"#e5a17c"},
+ {name:"Pharmacology",n:11,icon:"💊",bg:"#e3eefb",color:"#8eafd9"},
+ {name:"Phytochemistry",n:14,icon:"🌿",bg:"#e8f1df",color:"#9ab77d"}
+];
+const KEY="nancy-study-space-v1";
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){saved={}}
+const root=document.getElementById("subjects");
+subjects.forEach((s,si)=>{
+ const card=document.createElement("article");card.className="subject";
+ const top=document.createElement("div");top.className="subtop";
+ const icon=document.createElement("div");icon.className="subicon";icon.style.background=s.bg;icon.textContent=s.icon;
+ const heading=document.createElement("div");heading.style.minWidth="0";
+ const title=document.createElement("h4");title.textContent=s.name;
+ const count=document.createElement("div");count.className="subcount";count.id="count-"+si;
+ heading.append(title,count);top.append(icon,heading);
+ const mini=document.createElement("div");mini.className="mini";
+ const miniFill=document.createElement("i");miniFill.id="fill-"+si;miniFill.style.setProperty("--accent",s.color);mini.append(miniFill);
+ const lectures=document.createElement("div");lectures.className="lectures";
+ for(let i=1;i<=s.n;i++){
+  const btn=document.createElement("button");btn.className="lecture";btn.type="button";btn.textContent=i;btn.setAttribute("aria-label",s.name+" lecture "+i);
+  btn.addEventListener("click",()=>{saved[si]=saved[si]||[];const idx=saved[si].indexOf(i);if(idx>=0)saved[si].splice(idx,1);else saved[si].push(i);save();render()});
+  btn.dataset.lecture=i;lectures.append(btn);
+ }
+ card.append(top,mini,lectures);root.append(card);
+});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+function render(){
+ let total=0,completeSubjects=0;
+ subjects.forEach((s,si)=>{
+  const done=(saved[si]||[]).length;total+=done;if(done===s.n)completeSubjects++;
+  document.getElementById("count-"+si).textContent=done+" من "+s.n+" محاضرة";
+  document.getElementById("fill-"+si).style.width=(done/s.n*100)+"%";
+  root.children[si].querySelectorAll(".lecture").forEach(btn=>btn.classList.toggle("done",(saved[si]||[]).includes(Number(btn.dataset.lecture))));
+ });
+ document.getElementById("doneCount").textContent=total;
+ document.getElementById("leftCount").textContent=72-total;
+ document.getElementById("subjectCount").textContent=completeSubjects+" / 6";
+ const p=Math.round(total/72*100);document.getElementById("percent").textContent=p+"%";document.getElementById("overallFill").style.width=p+"%";
+}
+render();
+</script>
+</body></html>
